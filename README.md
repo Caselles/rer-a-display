@@ -12,4 +12,4 @@ install `requirements.txt` if you need `requests`. put your prim api key in `pri
 ./launch.sh
 ```
 
-open http://localhost:8001/display.html and go fullscreen. the launcher fetches the first schedule. run `rer_a_horaire.sh` every minute for fresh times.
+open http://localhost:8001/display.html and go fullscreen. the launcher fetches the first schedule and refreshes it automatically while it runs.

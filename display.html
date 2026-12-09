@@ -324,7 +324,7 @@
 
         // Function to fetch train data
         function fetchTrainData() {
-            fetch('output_appli_rer_a.txt')
+            fetch('output_appli_rer_a.txt', { cache: 'no-store' })
                 .then(response => response.text())
                 .then(data => {
                     updateTrainData(data);
