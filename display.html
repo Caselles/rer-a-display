@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Image Placement</title>
+    <style>
+        /* Import the OTF font using @font-face */
+        @font-face {
+            font-family: 'CustomFont';
+            src: url('assets/parisine.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* Style for the main container (rectangle) */
+        .rectangle {
+            width: 780px;
+            height: 460px;
+            background-color: white;
+            border: 2px solid white;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        /* Style for the top 1/5th of the rectangle for images */
+        .image-container {
+            position: absolute;
+            width: 100%;
+            height: 20%;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px #ec1b2e solid;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        /* Scaling for the first two images */
+        .image1,
+        .image2 {
+            max-width: 60%;
+            height: auto;
+        }
+
+        /* Style for the black box */
+        .black-box {
+            background-color: black;
+            color: #fedb64;
+            width: 100px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 30px;
+            text-align: center;
+            font-family: 'CustomFont', sans-serif;
+        }
+
+        /* Style for the four evenly distributed spaces (remaining 4/5th of the rectangle) */
+        .section-container {
+            display: flex;
+            flex-direction: column;
+            height: 80%;
+            width: 100%;
+            position: absolute;
+            top: 20%;
+            border-top: none;
+        }
+
+        .section {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid grey;
+        }
+
+        /* Remove the top line of the first section */
+        .section:first-child {
+            border-top: none;
+        }
+
+        .section:last-child {
+            background-color: #9ca4bb;
+            border-bottom: none;
+        }
+
+        /* For the three middle spaces, each is divided into 2/3 white, 1/3 remaining divided into black and heavier grey */
+        .section-content {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .white-section {
+            flex: 4;
+            background-color: white;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+        }
+
+        .black-section {
+            flex: 1;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .time-display {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .large-time {
+            font-size: 50px;
+            font-weight: bold;
+            color: #fedb64;
+            font-family: 'CustomFont', sans-serif;
+        }
+
+        .small-minutes {
+            font-size: 12px;
+            color: #fedb64;
+            margin-top: -5px;
+            font-family: 'CustomFont', sans-serif;
+        }
+
+        .grey-section {
+            flex: 2;
+            background-color: #b0b0b0;
+        }
+
+        /* Style for QIWI rectangle */
+        .qiwi-box {
+            background-color: #4a4a4a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 20px;
+            font-family: 'CustomFont', sans-serif;
+        }
+
+        /* Style for Boissy text */
+        .boissy-text {
+            font-family: 'CustomFont', sans-serif;
+            color: #1c0080;
+            font-weight: bold;
+            font-size: 28px;
+            margin-left: 20px;
+        }
+
+        /* Style for the last section (alert box) */
+        .info-box {
+            background-color: white;
+            border: 2px solid #9ca4bb;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .icon-box {
+            background-color: white;
+            color: #4a90e2;
+            font-weight: bold;
+            font-size: 24px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            box-sizing: border-box;
+            border: 2px solid #4a90e2;
+        }
+
+        .info-text {
+            font-family: 'CustomFont', sans-serif;
+            color: black;
+            font-weight: bold;
+            font-size: 26px;
+            flex: 1;
+            max-width: 88%;
+            word-wrap: break-word;
+            padding-left: 40px;
+            margin-top: 0;
+            padding-top: 0;
+            box-sizing: border-box;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        /* Extend the white background to the bottom and right */
+        .last-section {
+            background-color: white;
+            border: none;
+            height: 100%;
+            width: 100%;
+            padding-top: 20px;
+            padding-left: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="rectangle">
+        <!-- Top 1/5th section for images -->
+        <div class="image-container">
+            <!-- First and second images -->
+            <img src="assets/image1.png" alt="Image 1" class="image1">
+            <img src="assets/boissy.png" alt="Image 2" class="image2">
+
+            <!-- Black box with real-time Paris time -->
+            <div class="black-box">17:41</div>
+        </div>
+
+        <!-- Remaining 4/5th section divided into 4 parts -->
+        <div class="section-container">
+            <!-- First middle section (with no top border) -->
+            <div class="section" id="section1">
+                <div class="section-content">
+                    <div class="white-section">
+                        <!-- QIWI Rectangle and Destination Text -->
+                        <div class="qiwi-box" id="qiwi1">QIWI</div>
+                        <span class="boissy-text" id="destination1">Destination 1</span>
+                    </div>
+                    <div class="black-section">
+                        <div class="time-display">
+                            <span class="large-time" id="time1">12</span>
+                            <span class="small-minutes" id="minutes1">minutes</span>
+                        </div>
+                    </div>
+                    <div class="grey-section"></div>
+                </div>
+            </div>
+
+            <!-- Second middle section -->
+            <div class="section" id="section2">
+                <div class="section-content">
+                    <div class="white-section">
+                        <!-- QIWI Rectangle and Destination Text -->
+                        <div class="qiwi-box" id="qiwi2">QIWI</div>
+                        <span class="boissy-text" id="destination2">Destination 2</span>
+                    </div>
+                    <div class="black-section">
+                        <div class="time-display">
+                            <span class="large-time" id="time2">N/A</span>
+                            <span class="small-minutes" id="minutes2">minutes</span>
+                        </div>
+                    </div>
+                    <div class="grey-section"></div>
+                </div>
+            </div>
+
+            <!-- Third middle section -->
+            <div class="section" id="section3">
+                <div class="section-content">
+                    <div class="white-section">
+                        <!-- QIWI Rectangle and Destination Text -->
+                        <div class="qiwi-box" id="qiwi3">QIWI</div>
+                        <span class="boissy-text" id="destination3">Destination 3</span>
+                    </div>
+                    <div class="black-section">
+                        <div class="time-display">
+                            <span class="large-time" id="time3">N/A</span>
+                            <span class="small-minutes" id="minutes3">minutes</span>
+                        </div>
+                    </div>
+                    <div class="grey-section"></div>
+                </div>
+            </div>
+
+            <!-- Last section with modified alert box -->
+            <div class="section last-section">
+                <div class="info-box">
+                    <!-- Protruding "i" icon in blue in a white square -->
+                    <div class="icon-box">i</div>
+                    <!-- White rectangle with multiline text limited to 2/3 -->
+                    <div id="rotatingText" class="info-text"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Array of sentences to rotate
+        const sentences = [
+            "Le traffic est interrompu entre Auber et Nation, en raison d'un vomi de Mimix sur la voie.",
+            "En cas de harcèlement de Mimix, veuillez lui servir des croquettes, merci."
+        ];
+
+        let currentIndex = 0;
+
+        // Function to change the text
+        function updateText() {
+            document.getElementById("rotatingText").textContent = sentences[currentIndex];
+            currentIndex = (currentIndex + 1) % sentences.length;
+        }
+
+        // Change text every 5 seconds (5000 ms)
+        setInterval(updateText, 5000);
+
+        // Initial call to display the first sentence
+        updateText();
+
+        // Function to fetch train data
+        function fetchTrainData() {
+            fetch('output_appli_rer_a.txt')
+                .then(response => response.text())
+                .then(data => {
+                    updateTrainData(data);
+                })
+                .catch(error => console.error('Error fetching train data:', error));
+        }
+
+        // Function to update train data on the page
+        function updateTrainData(data) {
+            // Update real-time Paris time
+            const now = new Date().toLocaleTimeString('fr-FR', {
+                timeZone: 'Europe/Paris',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.querySelector('.black-box').textContent = now;
+
+            // Split the data into individual train entries, filter out empty or invalid entries
+            const trainEntries = data.split('--------------------------------------------------').filter(entry => entry.trim() !== '' && entry.includes('Train Name'));
+
+            console.log(trainEntries);
+
+            // Update each train section
+            for (let i = 0; i < 3; i++) {
+                if (trainEntries[i]) {
+                    const trainData = parseTrainEntry(trainEntries[i]);
+                    updateTrainSection(i, trainData);
+                }
+            }
+        }
+
+        function parseTrainEntry(entry) {
+            // Split the entry by new lines and filter out empty lines
+            const lines = entry.trim().split('\n').filter(line => line.trim() !== '');
+
+            // Ensure the expected lines are present to avoid undefined errors
+            const trainName = lines[0]?.split(': ')[1] || 'Unknown';
+            const destination = lines[1]?.split(': ')[1] || 'Unknown';
+            const minutes = lines[3]?.split(': ')[1] || 'N/A';
+
+            return {
+                trainName,
+                destination,
+                minutes
+            };
+        }
+
+        // Function to update a train section
+        function updateTrainSection(index, trainData) {
+            const qiwiBox = document.getElementById(`qiwi${index + 1}`);
+            const destinationText = document.getElementById(`destination${index + 1}`);
+            const timeDisplay = document.getElementById(`time${index + 1}`);
+            const smallMinutes = document.getElementById(`minutes${index + 1}`);
+
+            // Update QIWI box with first four letters of train name
+            qiwiBox.textContent = trainData.trainName.substring(0, 4);
+
+            // Update destination
+            destinationText.textContent = trainData.destination;
+
+            // Update minutes until arrival
+            const minutesCount = parseInt(trainData.minutes);
+            timeDisplay.textContent = minutesCount;
+            smallMinutes.textContent = minutesCount === 1 ? 'minute' : 'minutes';
+        }
+
+        // Fetch train data every minute
+        setInterval(fetchTrainData, 60000);
+        fetchTrainData(); // Initial fetch when page loads
+
+    </script>
+
+</body>
+
+</html>

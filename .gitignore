@@ -1,0 +1,6 @@
+output_appli_rer_a.txt
+.rer-a.*
+.env
+.venv/
+__pycache__/
+prim_api_key.txt
